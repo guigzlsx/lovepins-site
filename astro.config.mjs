@@ -1,7 +1,23 @@
 import { defineConfig } from 'astro/config';
+import { config } from './src/config.ts';
 
 export default defineConfig({
-  site: 'https://lovepins.app',
+  site: config.siteUrl,
   trailingSlash: 'ignore',
   build: { format: 'preserve' },
+  security: {
+    // Content-Security-Policy in a <meta> tag, with hashes of the page's own scripts and styles:
+    // nothing else can run, and the page can only talk to the waitlist API.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        `connect-src 'self' ${config.supabaseUrl}`,
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "object-src 'none'",
+      ],
+    },
+  },
 });

@@ -21,7 +21,9 @@ export const config = {
   supabaseUrl: 'https://soczvvsssxjmgwhkdbzs.supabase.co',
   supabasePublishableKey: 'sb_publishable_3nLofy6oCVQyqpEg8QZ0ig_lP5_oT7s',
 
-  siteUrl: 'https://lovepins.app',
+  /** Public address of the site: canonical links, share previews (og:image), sitemap, robots.
+   *  lovepins.app isn't live yet, and links to it broke every share preview: switch back once it is. */
+  siteUrl: 'https://lovepins-site.pages.dev',
   contactEmail: 'hello@lovepins.app',
   appleEulaUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
 };
