@@ -54,7 +54,7 @@ const two = (n: number) => String(n).padStart(2, '0');
     <section class="hero wrap">
       <div>
         <p class="label">A private map for two · {config.launched ? 'On the App Store' : 'Coming soon to iPhone'}</p>
-        <h1>Your love story, on one map.</h1>
+        <h1><span class="w">Your</span> <span class="w">love</span> <span class="w">story,</span> <span class="w">on</span> <span class="w">one</span> <span class="w">map.</span></h1>
         <p class="lede">Pin every date you've shared, keep a wishlist of places to try, and never run out of ideas for the next one.</p>
         <div id="join"><Cta id="hero" /></div>
       </div>
@@ -179,6 +179,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       <div class="band">
         <Duo class="band-map" light={bandLight} dark={bandDark} alt="" sizes="100vw" widths={[960, 1440, 2880]} />
         <div class="band-copy reveal">
+          <HeartPin class="band-pin" />
           <h2>Start your map.</h2>
           <p class="it">First pin: wherever you met.</p>
           <Cta id="final" />
