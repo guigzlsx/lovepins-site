@@ -45,6 +45,19 @@ const ogImage = new URL('/og.png', config.siteUrl).href;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
   {config.launched && <meta name="apple-itunes-app" content={`app-id=${config.appStoreId}`} />}
+  <script is:inline>
+    // Reveals: each `.reveal` gets `.in` the first time it is on screen, so its animation plays in full
+    // at its own pace (see site.css). Nothing is hidden with reduced motion or without this script.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('motion');
+      addEventListener('DOMContentLoaded', () => {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      });
+    }
+  </script>
   <slot name="head" />
 </head>
 <body>

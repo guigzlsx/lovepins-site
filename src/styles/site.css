@@ -204,7 +204,6 @@ p { margin: 0; }
   .plate .pin { animation: drop .7s var(--ease-out) both; animation-delay: calc(var(--i) * 260ms + 300ms); }
   .plate .stamp { animation: stamp-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 180ms + 2300ms); }
   .plate .note { animation: fade-up .5s var(--ease-out) both; animation-delay: var(--d); }
-  .trial .bar { animation: draw-bar 1.2s cubic-bezier(.5, 0, .3, 1) both; }
   @keyframes drop {
     0% { opacity: 0; transform: translate(-15px, -70px); }
     55% { opacity: 1; transform: translate(-15px, -35px) scaleY(.92); }
@@ -334,46 +333,66 @@ section[id], #join { scroll-margin-top: 88px; }
 .band .attrib { z-index: 2; bottom: 16px; }
 .band .band-pin { position: relative; display: block; width: 40px; height: 50px; margin: 0 auto 16px; transform: none; }
 
-/* Scroll reveal (progressive enhancement: only where scroll-driven animations exist). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal { animation: rise linear both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-  }
-}
-
-/* ---------- Motion. CSS only; nothing moves with prefers-reduced-motion. ---------- */
+/* Reveals when a section comes into view. A tiny script in the page head adds `.motion` to <html>
+   (only without reduced motion) and `.in` to each `.reveal` the first time it is on screen: every
+   animation then plays in full at its own pace, however fast the page is scrolled. Without the
+   script, nothing is hidden. Only transform and opacity are animated (composited, no jank). */
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero: the title's words rise one after the other, then the line and the form. */
-  .hero .label { animation: fade-up .6s var(--ease-out) both; }
-  .hero h1 .w { display: inline-block; animation: word-in .75s var(--ease-out) both; }
-  .hero h1 .w:nth-child(1) { animation-delay: .05s; }
-  .hero h1 .w:nth-child(2) { animation-delay: .12s; }
-  .hero h1 .w:nth-child(3) { animation-delay: .19s; }
-  .hero h1 .w:nth-child(4) { animation-delay: .26s; }
-  .hero h1 .w:nth-child(5) { animation-delay: .33s; }
-  .hero h1 .w:nth-child(6) { animation-delay: .40s; }
-  .hero .lede { animation: fade-up .7s var(--ease-out) .55s both; }
-  .hero #join { animation: fade-up .7s var(--ease-out) .7s both; }
-  @keyframes word-in { from { opacity: 0; transform: translateY(.4em) rotate(3deg); } }
+  .motion .reveal { animation: rise .8s var(--ease-out) both paused; }
+  .motion .reveal.in { animation-play-state: running; }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 
-  /* The map settles, each pin leaves a ripple where it lands, the scale bar draws itself. */
-  .plate-map img { animation: settle 2.4s var(--ease-out) both; }
-  @keyframes settle { from { transform: scale(1.07); } }
-  .plate .pin::after {
-    content: ''; position: absolute; left: 50%; top: calc(100% - 5px); width: 12px; height: 5px; margin-left: -6px;
-    border: 2px solid var(--memory); border-radius: 50%; opacity: 0;
-    animation: ripple 1.1s ease-out both; animation-delay: calc(var(--i) * 260ms + 900ms);
+  /* Figures: the phone rises and straightens; the legend's pin drops, its stamp lands. */
+  .motion .fig .phone { animation: phone-in 1s var(--ease-out) .1s both paused; }
+  .motion .fig.flip .phone { animation-name: phone-in-r; }
+  .motion .legend .pin { animation: legend-drop .7s var(--ease-out) .6s both paused; }
+  .motion .legend .stamp { animation: legend-stamp .6s var(--ease-out) .85s both paused; }
+  .motion .fig.in .phone, .motion .fig.in .legend .pin, .motion .fig.in .legend .stamp { animation-play-state: running; }
+  @keyframes phone-in { from { opacity: 0; transform: translateY(90px) rotate(-5deg) scale(.94); } }
+  @keyframes phone-in-r { from { opacity: 0; transform: translateY(90px) rotate(5deg) scale(.94); } }
+  @keyframes legend-drop { 0% { opacity: 0; transform: translateY(-30px); } 70% { opacity: 1; transform: translateY(2px) scaleY(.9); } }
+  @keyframes legend-stamp { 0% { opacity: 0; transform: scale(2) rotate(-25deg); } 70% { opacity: 1; transform: scale(.95) rotate(2deg); } }
+
+  /* Ruled lists: each heavy rule draws itself from the left, one after the other. */
+  .motion .minis article, .motion .two-list li, .motion .plans { position: relative; border-top-color: transparent; }
+  .motion .minis article::before, .motion .two-list li::before, .motion .plans::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--ink);
+    transform-origin: left; animation: rule .9s var(--ease-out) .15s both paused;
   }
-  @keyframes ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5); } }
-  .scalebar { animation: fade-up .5s var(--ease-out) 2.5s both; }
-  .scalebar i { animation: draw-bar .9s cubic-bezier(.5, 0, .3, 1) 2.7s both; }
+  .motion .minis article.in::before, .motion .two.in .two-list li::before, .motion .pricing.in .plans::before { animation-play-state: running; }
+  .motion .two-list li:nth-child(2)::before { animation-delay: .3s; }
+  .motion .two-list li:nth-child(3)::before { animation-delay: .45s; }
+  @media (min-width: 900px) {
+    .motion .steps li, .motion .steps li:last-child { position: relative; border-top-color: transparent; }
+    .motion .steps li::before {
+      content: ''; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--ink);
+      transform-origin: left; animation: rule .9s var(--ease-out) .2s both paused;
+    }
+    .motion .steps li:nth-child(2)::before { animation-delay: .35s; }
+    .motion .steps li:nth-child(3)::before { animation-delay: .5s; }
+    .motion #how.in .steps li::before { animation-play-state: running; }
+  }
+  @keyframes rule { from { transform: scaleX(0); } }
+
+  /* Stamps strike the page; "Only two." arrives last; the trial bar draws to day 7. */
+  .motion .minis .inline-stamp, .motion .plan .inline-stamp { display: inline-block; animation: slam .6s var(--ease-out) .5s both paused; }
+  .motion .minis article.in .inline-stamp, .motion .pricing.in .plan .inline-stamp { animation-play-state: running; }
+  @keyframes slam { 0% { opacity: 0; transform: scale(2.4) rotate(-14deg); } 60% { opacity: 1; transform: scale(.92) rotate(-3deg); } 100% { transform: scale(1) rotate(-3deg); } }
+  .motion .two h2 em { display: inline-block; animation: word-in .8s var(--ease-out) .4s both paused; }
+  .motion .two.in h2 em { animation-play-state: running; }
+  .motion .trial .bar { animation: draw-bar 1.4s cubic-bezier(.5, 0, .3, 1) .5s both paused; }
+  .motion .pricing.in .trial .bar { animation-play-state: running; }
+
+  /* Closing band: a pin drops above "Start your map." */
+  .motion .band .band-pin { animation: band-drop .9s var(--ease-out) .3s both paused; }
+  .motion .band-copy.in .band-pin { animation-play-state: running; }
+  @keyframes band-drop { 0% { opacity: 0; transform: translateY(-80px); } 65% { opacity: 1; transform: translateY(4px) scaleY(.88); } 100% { transform: none; } }
 }
 
-/* Scroll-driven motion, where the browser supports it (progressive enhancement). */
-@supports (animation-timeline: view()) {
+/* Tied to the scroll position on purpose (where supported): the sticky header's paper band, and the
+   closing band's map drifting behind the text. */
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* The header stays at hand and gains a paper band once the page scrolls. */
     .top { position: sticky; top: 0; z-index: 30; }
     .top::before {
       content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; opacity: 0;
@@ -382,63 +401,16 @@ section[id], #join { scroll-margin-top: 88px; }
       animation: show linear both;
     }
     @keyframes show { to { opacity: 1; } }
-
-    /* Figures: the phone rises and straightens as it comes into view. */
-    .fig .phone { animation: phone-in linear both; }
-    .fig.flip .phone { animation-name: phone-in-r; }
-    @keyframes phone-in { from { opacity: .15; transform: translateY(80px) rotate(-4deg) scale(.95); } }
-    @keyframes phone-in-r { from { opacity: .15; transform: translateY(80px) rotate(4deg) scale(.95); } }
-
-    /* Legend: the pin drops in, the stamp lands. */
-    .legend .pin { animation: legend-drop linear both; }
-    .legend .stamp { animation: legend-stamp linear both; }
-    @keyframes legend-drop { 0% { opacity: 0; transform: translateY(-28px); } 70% { opacity: 1; transform: translateY(2px) scaleY(.92); } }
-    @keyframes legend-stamp { from { opacity: 0; transform: scale(1.9) rotate(-25deg); } }
-
-    /* Ruled lists: each heavy rule draws itself from the left. */
-    .minis article, .two-list li, .plans { position: relative; border-top-color: transparent; }
-    .minis article::before, .two-list li::before, .plans::before {
-      content: ''; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--ink);
-      transform-origin: left; animation: rule linear both;
-    }
-    @media (min-width: 900px) {
-      .steps li, .steps li:last-child { position: relative; border-top-color: transparent; }
-      .steps li::before {
-        content: ''; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--ink);
-        transform-origin: left; animation: rule linear both;
-      }
-    }
-    @keyframes rule { from { transform: scaleX(0); } }
-
-    /* Stamps strike the page; "Only two." arrives last. */
-    .minis .inline-stamp, .plan .inline-stamp { display: inline-block; animation: slam linear both; }
-    @keyframes slam { 0% { opacity: 0; transform: scale(2.2) rotate(-12deg); } 60% { opacity: 1; transform: scale(.94) rotate(-3deg); } 100% { transform: scale(1) rotate(-3deg); } }
-    .two h2 em { display: inline-block; animation: word-in linear both; }
-
-    /* Closing band: the map drifts behind, a pin drops above "Start your map." */
     .band-map img { animation: drift linear both; }
     @keyframes drift { from { transform: scale(1.16) translateY(-5%); } to { transform: scale(1.16) translateY(5%); } }
-    .band .band-pin { animation: band-drop linear both; }
-    @keyframes band-drop { 0% { opacity: 0; transform: translateY(-70px); } 70% { opacity: 1; transform: translateY(3px) scaleY(.9); } 100% { transform: none; } }
   }
 }
-
 /* Timelines in their own block: the CSS minifier would otherwise fold animation-timeline into the
    animation shorthand, a form browsers reject (the whole animation was then dropped). */
 @supports (animation-range: cover) {
   @media (prefers-reduced-motion: no-preference) {
-    .trial .bar { animation-timeline: view(); animation-range: entry 10% cover 40%; }
-    .reveal { animation-timeline: view(); animation-range: entry 0% entry 35%; }
     .top::before { animation-timeline: scroll(root); animation-range: 0 120px; }
-    .fig .phone { animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .legend .pin { animation-timeline: view(); animation-range: entry 40% cover 45%; }
-    .legend .stamp { animation-timeline: view(); animation-range: entry 50% cover 50%; }
-    .minis article::before, .two-list li::before, .plans::before { animation-timeline: view(); animation-range: entry 5% cover 30%; }
-    .steps li::before { animation-timeline: view(); animation-range: entry 5% cover 30%; }
-    .minis .inline-stamp, .plan .inline-stamp { animation-timeline: view(); animation-range: entry 45% cover 45%; }
-    .two h2 em { animation-timeline: view(); animation-range: entry 60% cover 40%; }
     .band-map img { animation-timeline: view(); animation-range: cover; }
-    .band .band-pin { animation-timeline: view(); animation-range: entry 40% cover 40%; }
   }
 }
 
