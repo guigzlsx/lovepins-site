@@ -1,4 +1,4 @@
-// Generates favicons and touch icons from the app icon (variant B). Run: node scripts/icons.mjs
+// Generates favicons and touch icons from the app icon (variant C, the outlined heart on ink blue). Run: node scripts/icons.mjs
 import sharp from 'sharp';
 import { readFile, writeFile } from 'node:fs/promises';
 
