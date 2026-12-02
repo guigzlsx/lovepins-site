@@ -192,7 +192,8 @@ p { margin: 0; }
 @media (min-width: 960px) {
   .hero { grid-template-columns: 1.02fr 1fr; align-items: center; gap: 56px; padding-top: 56px; padding-bottom: 120px; }
   .plate { height: 640px; --k: 1; }
-  .hero-phone { right: auto; left: -70px; bottom: 36px; width: 214px; }
+  /* Overlaps the map, never the copy column: stays inside the 56 px gap. */
+  .hero-phone { right: auto; left: -48px; bottom: 36px; width: 214px; }
 }
 
 /* Motion: pins drop in date order, wishlist stamps land, notes appear. CSS only, off with reduced motion. */
