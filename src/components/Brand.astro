@@ -1,0 +1,6 @@
+---
+// Wordmark: the heart pin and "Lovepins" in Newsreader.
+interface Props { href?: string }
+const { href = '/' } = Astro.props;
+---
+<a class="brand" href={href} aria-label="Lovepins home"><svg viewBox="0 0 30 38" aria-hidden="true"><line class="heart-needle" x1="15" y1="23" x2="15" y2="36" stroke-linecap="round"/><path class="heart-head" transform="translate(1.5 .6) scale(1.125)" d="M12 21.5C12 21.5 1.5 14.6 1.5 7.6 1.5 4.2 4.1 1.6 7.3 1.6c2 0 3.7 1.1 4.7 2.7 1-1.6 2.7-2.7 4.7-2.7 3.2 0 5.8 2.6 5.8 6 0 7-10.5 13.9-10.5 13.9Z"/></svg><span>Lovepins</span></a>

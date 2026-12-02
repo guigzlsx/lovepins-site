@@ -1,16 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Shot from '../components/Shot.astro';
+import Duo from '../components/Duo.astro';
 import Cta from '../components/Cta.astro';
+import HeartPin from '../components/HeartPin.astro';
+import WishStamp from '../components/WishStamp.astro';
 import { config } from '../config';
 import mapLight from '../assets/screens/map-light.png';
 import mapDark from '../assets/screens/map-dark.png';
 import usLight from '../assets/screens/us-light.png';
 import usDark from '../assets/screens/us-dark.png';
-import ideasLight from '../assets/screens/ideas-light.png';
-import ideasDark from '../assets/screens/ideas-dark.png';
 import journalLight from '../assets/screens/journal-light.png';
 import journalDark from '../assets/screens/journal-dark.png';
+import heroLight from '../assets/landing/hero-light.jpg';
+import heroDark from '../assets/landing/hero-dark.jpg';
+import bandLight from '../assets/landing/band-light.jpg';
+import bandDark from '../assets/landing/band-dark.jpg';
 
 const p = config.prices;
 const title = 'Lovepins: your love story, on one map';
@@ -42,89 +47,89 @@ const faqs = [
     a: `Yes. One of you subscribes, both of you get everything.`,
   },
 ];
+const two = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout title={title} description={description} path="/" sectionNav>
-    <!-- 1. Hero -->
+    <!-- 1. Hero: the couple's map, pins dropping in the order the dates happened. -->
     <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="note note-hero">for the two of you ♥</p>
-        <h1>Your love story,<br /> on one map.</h1>
+      <div>
+        <p class="label">A private map for two · {config.launched ? 'On the App Store' : 'Coming soon to iPhone'}</p>
+        <h1>Your love story, on one map.</h1>
         <p class="lede">Pin every date you've shared, keep a wishlist of places to try, and never run out of ideas for the next one.</p>
-        <Cta id="hero" />
+        <div id="join"><Cta id="hero" /></div>
       </div>
-      <div class="hero-art" aria-hidden="false">
-        <Shot class="phone-back" light={usLight} dark={usDark} alt="The Us tab: Alex and Sam, 709 days together since December 14, 2024, with their next anniversary in 21 days." sizes="(min-width: 960px) 240px, 42vw" widths={[200, 300, 480]} />
-        <Shot class="phone-front" eager light={mapLight} dark={mapDark} alt="The Lovepins map of New York with heart pins for memories, round stamps for the wishlist, and a “709 days together” counter." sizes="(min-width: 960px) 280px, 52vw" widths={[240, 360, 560]} />
-        <span class="stamp stamp-hero" aria-hidden="true">We did it!</span>
+      <div class="hero-art">
+        <div class="plate" role="img" aria-label="Alex and Sam's map of New York: seven memories pinned in the order they happened, from their first date to last spring, and three places they want to try.">
+          <div class="plate-inner">
+            <Duo class="plate-map" light={heroLight} dark={heroDark} alt="" sizes="(min-width: 960px) 600px, 450px" widths={[450, 600, 900, 1200]} eager />
+            <div class="plate-layer">
+              <WishStamp class="w1" /><WishStamp class="w2" /><WishStamp class="w3" />
+              <HeartPin class="m1" /><HeartPin class="m2" /><HeartPin class="m3" /><HeartPin class="m4" />
+              <HeartPin class="m5" /><HeartPin class="m6" /><HeartPin class="m7" />
+              <span class="note n1"><b>No.01</b>First date</span>
+              <span class="note n2"><b>No.03</b>First “I love you”</span>
+              <span class="note n3"><b>No.06</b>One year</span>
+            </div>
+          </div>
+          <div class="scalebar" aria-hidden="true"><span>0</span><i><span></span><span></span><span></span><span></span></i><span>1 mi</span></div>
+          <span class="attrib">Map: Apple Maps</span>
+        </div>
+        <Shot class="hero-phone" light={journalLight} dark={journalDark} alt="The journal: the latest memory as a cover with its note, then every memory numbered, with its date and rating." sizes="(min-width: 960px) 214px, 150px" widths={[150, 214, 428]} />
       </div>
     </section>
 
     <!-- 2. How it works -->
-    <section id="how" class="how wrap">
-      <h2>How it works</h2>
+    <section id="how" class="wrap reveal">
+      <div class="sec-head"><span class="label red">How it works</span><h2>Three steps, then it's yours.</h2></div>
       <ol class="steps">
-        <li class="step">
-          <span class="step-num" aria-hidden="true">1</span>
-          <h3>Pair with a code</h3>
-          <p>One of you shares a 6-letter code, the other types it in. Same map, both phones. Or start alone and invite your partner later.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">2</span>
-          <h3>Pin your dates</h3>
-          <p>Drop a heart where it happened: a title, the date, a rating, a few notes and photos.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">3</span>
-          <h3>Relive the memories</h3>
-          <p>Flip through your journal and get a gentle nudge on anniversaries and “one year ago today”.</p>
-        </li>
+        <li><span class="n" aria-hidden="true">01</span><h3>Pair with a code</h3><p>One of you shares a 6-letter code, the other types it in. Same map, both phones. Or start alone and invite your partner later.</p></li>
+        <li><span class="n" aria-hidden="true">02</span><h3>Pin your dates</h3><p>Drop a heart where it happened: a title, the date, a rating, a few notes and photos.</p></li>
+        <li><span class="n" aria-hidden="true">03</span><h3>Relive the memories</h3><p>Flip through your journal and get a gentle nudge on anniversaries and “one year ago today”.</p></li>
       </ol>
     </section>
 
-    <!-- 3. Features -->
-    <section class="features wrap" aria-labelledby="features-title">
-      <h2 id="features-title">Everything you share, in one place</h2>
-      <div class="feature-grid">
-        <article class="card card-tape feature feature-wide">
+    <!-- 3. Inside the app -->
+    <section class="wrap" aria-labelledby="features-title">
+      <div class="sec-head reveal"><span class="label red">Inside the app</span><h2 id="features-title">Everything you share, in one place.</h2></div>
+      <div class="figs">
+        <div class="fig reveal">
+          <div class="shot"><Shot light={mapLight} dark={mapDark} alt="The Lovepins map of New York with heart pins for memories, round stamps for the wishlist, and a “718 days together” counter." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13.5"/></svg>
-            <h3>A journal of your dates</h3>
-            <p>Every memory as a polaroid, month by month, with your ratings and notes. Your story, in order.</p>
+            <div class="cap"><span class="label">Fig. 1</span><span class="label soft">The map</span></div>
+            <h3>One map, two phones.</h3>
+            <p>Add a pin on your phone and it shows up on theirs a second later. It works offline too, and catches up when you're back.</p>
+            <div class="legend">
+              <div><HeartPin /><b>Memory</b><span class="dots"></span><span>a date you've had</span></div>
+              <div><WishStamp /><b>Wishlist</b><span class="dots"></span><span>a place to try</span></div>
+            </div>
           </div>
-          <Shot class="phone-small" light={journalLight} dark={journalDark} alt="The journal tab: memories as polaroids, grouped by month." sizes="(min-width: 960px) 200px, 40vw" widths={[160, 240, 400]} />
-        </article>
-        <article class="card feature">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-.4-.6-6-5.2-6-10a4 4 0 0 1 6-3.4A4 4 0 0 1 18 11c0 4.8-5.6 9.4-6 10Z"/></svg>
-          <h3>One map, two phones</h3>
-          <p>Add a pin on your phone and it shows up on theirs a second later. It works offline too, and catches up when you're back.</p>
-        </article>
-        <article class="card feature">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="2.2 2.2"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
-          <h3>Wishlist → <span class="stamp-inline">We did it!</span></h3>
-          <p>Save the places you want to try. When you go, tap “We did it!” and it becomes a memory.</p>
-        </article>
-        <article class="card feature feature-wide feature-flip">
-          <Shot class="phone-small" light={ideasLight} dark={ideasDark} alt="The Ideas tab: idea of the day, places near you with budget filters, and your wishlist." sizes="(min-width: 960px) 200px, 40vw" widths={[160, 240, 400]} />
+        </div>
+        <div class="fig flip reveal">
+          <div class="shot"><Shot light={journalLight} dark={journalDark} alt="The journal: every memory numbered in the order it happened, with its date, rating and the place." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg>
-            <h3>“Surprise me”</h3>
-            <p>Out of ideas? One tap picks a real spot near you, filtered by budget, plus an idea of the day and places nearby. It won't keep suggesting the same thing.</p>
+            <div class="cap"><span class="label">Fig. 2</span><span class="label soft">The journal</span></div>
+            <h3>A journal of your dates.</h3>
+            <p>Every memory, numbered, with your ratings and notes. Your story, in order.</p>
           </div>
-        </article>
-        <article class="card feature feature-strip">
+        </div>
+        <div class="fig reveal">
+          <div class="shot"><Shot light={usLight} dark={usDark} alt="The Us tab: Alex and Sam, 718 days together since December 14, 2024, and their next milestones on a scale bar." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
-            <h3>Never miss an anniversary</h3>
+            <div class="cap"><span class="label">Fig. 3</span><span class="label soft">Us</span></div>
+            <h3>Never miss an anniversary.</h3>
             <p>Your anniversary, 100 days, 1,000 days, one year ago today. We'll remind you a week before the big ones.</p>
           </div>
-          <span class="stamp stamp-mustard" aria-hidden="true">1,000<br />days</span>
-        </article>
+        </div>
+      </div>
+      <div class="minis">
+        <article class="reveal"><h3>Wishlist <span class="soft" aria-hidden="true">→</span> <span class="inline-stamp">We did it!</span></h3><p>Save the places you want to try. When you go, tap “We did it!” and it becomes a memory.</p></article>
+        <article class="reveal"><h3>“Surprise me”</h3><p>Out of ideas? One tap picks a real spot near you, filtered by budget, plus an idea of the day and places nearby. It won't keep suggesting the same thing.</p></article>
       </div>
     </section>
 
     <!-- 4. Made for two -->
-    <section class="two wrap" aria-labelledby="two-title">
-      <h2 id="two-title">Made for two. Only two.</h2>
+    <section class="two wrap reveal" aria-labelledby="two-title">
+      <div class="sec-head"><h2 id="two-title">Made for two. <em>Only two.</em></h2></div>
       <ul class="two-list">
         <li><h3>One subscription, both of you</h3><p>One of you subscribes, both of you get everything.</p></li>
         <li><h3>Private by design</h3><p>Only the two of you can see your map. No ads, no tracking, no selling your data.</p></li>
@@ -133,49 +138,53 @@ const faqs = [
     </section>
 
     <!-- 5. Pricing -->
-    <section id="pricing" class="pricing wrap" aria-labelledby="pricing-title">
-      <h2 id="pricing-title">Honest pricing</h2>
-      <p class="lede">No surprise charges. Try everything free for {p.trialDays} days, get a reminder the day before your trial ends, and cancel in two taps.</p>
-      <div class="plans">
-        <div class="card plan plan-main">
-          <span class="stamp stamp-plan">{p.trialDays} days free</span>
-          <h3>Yearly</h3>
-          <p class="price"><strong>{p.yearly}</strong> / year</p>
-          <p class="muted">About {p.yearlyPerWeek} a week, after a {p.trialDays}-day free trial.</p>
-        </div>
-        <div class="card plan">
-          <h3>Weekly</h3>
-          <p class="price"><strong>{p.weekly}</strong> / week</p>
-          <p class="muted">No trial. Cancel anytime.</p>
-        </div>
+    <section id="pricing" class="pricing wrap reveal" aria-labelledby="pricing-title">
+      <div class="sec-head">
+        <span class="label red">Pricing</span>
+        <h2 id="pricing-title">Honest pricing.</h2>
+        <p class="lede">No surprise charges. Try everything free for {p.trialDays} days, get a reminder the day before your trial ends, and cancel in two taps.</p>
       </div>
-      <ol class="timeline" aria-label="How the free trial works">
-        <li><strong>Today</strong><span>Full access, free.</span></li>
-        <li><strong>Day {p.trialDays - 1}</strong><span>We remind you your trial ends tomorrow.</span></li>
-        <li><strong>Day {p.trialDays}</strong><span>Your yearly plan starts, unless you cancelled.</span></li>
-      </ol>
+      <div class="plans">
+        <div class="plan"><h3>Yearly <span class="inline-stamp">{p.trialDays} days free</span></h3><p class="price">{p.yearly}<small> / year</small></p><p>About {p.yearlyPerWeek} a week, after a {p.trialDays}-day free trial.</p></div>
+        <div class="plan"><h3>Weekly</h3><p class="price">{p.weekly}<small> / week</small></p><p>No trial. Cancel anytime.</p></div>
+      </div>
+      <div class="trial">
+        <div class="marks" aria-hidden="true"><span>Today</span><span class="mk-remind">Day {p.trialDays - 1}</span><span class="mk-end">Day {p.trialDays}</span></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i></div>
+        <ol class="says" aria-label="How the free trial works">
+          <li><span>Today</span>Full access, free.</li>
+          <li class="red"><span>Day {p.trialDays - 1}</span>We remind you your trial ends tomorrow.</li>
+          <li><span>Day {p.trialDays}</span>Your yearly plan starts, unless you cancelled.</li>
+        </ol>
+      </div>
       <p class="fine">One subscription covers both partners. Payment is handled by Apple; manage or cancel it anytime in your iPhone Settings.{p.provisional && !config.launched && ' Planned launch prices: the App Store always shows the final price before you pay.'}</p>
     </section>
 
     <!-- 6. FAQ -->
-    <section id="faq" class="faq wrap" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
-      {faqs.map((f) => (
-        <details>
-          <summary>{f.q}</summary>
-          <p set:html={f.a} />
-        </details>
-      ))}
-    </section>
-
-    <!-- Final CTA -->
-    <section class="final wrap">
-      <div class="card card-tape final-card">
-        <h2>Start your map.</h2>
-        <p class="note">first pin: wherever you met</p>
-        <Cta id="final" />
+    <section id="faq" class="faq wrap reveal" aria-labelledby="faq-title">
+      <div class="faq-grid">
+        <div class="sec-head"><span class="label red">FAQ</span><h2 id="faq-title">Questions.</h2></div>
+        <div>
+          {faqs.map((f, i) => (
+            <details>
+              <summary><span class="n" aria-hidden="true">{two(i + 1)}</span>{f.q}</summary>
+              <p set:html={f.a} />
+            </details>
+          ))}
+        </div>
       </div>
     </section>
 
-
+    <!-- Final call, over a strip of the map -->
+    <section class="final">
+      <div class="band">
+        <Duo class="band-map" light={bandLight} dark={bandDark} alt="" sizes="100vw" widths={[960, 1440, 2880]} />
+        <div class="band-copy reveal">
+          <h2>Start your map.</h2>
+          <p class="it">First pin: wherever you met.</p>
+          <Cta id="final" />
+        </div>
+        <span class="attrib">Map: Apple Maps</span>
+      </div>
+    </section>
 </Layout>
