@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Privacy Policy · Lovepins" description="How Lovepins handles your data: what we collect, why, who processes it, and how to delete it." path="/privacy">
 <article class="prose wrap">
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: November 23, 2026</p>
+  <p class="muted">Last updated: December 7, 2026</p>
   <p>Lovepins is a private map for couples. This policy explains what we collect, why, who processes it for us, and how to delete it. The short version: we keep only what the app needs to sync your shared map between your two phones. No ads, no tracking, no selling of data.</p>
 
   <h2>What we collect</h2>
@@ -28,6 +28,7 @@ import Layout from '../layouts/Layout.astro';
     <li><strong>Photos</strong> you add to a pin are stored only on the iPhone that added them. They are not uploaded to our servers, so your partner does not see them.</li>
     <li><strong>Your profile photo</strong>, if you add one, is the exception: it is resized to a small square and stored on our servers (Supabase Storage) so your partner can see it. Only you and your partner can access it. Removing it or deleting your account deletes the file.</li>
     <li><strong>Your location</strong> is used on your device to center the map and find date ideas nearby. We never send or store your location on our servers. To find places, the app uses Apple Maps search, which Apple processes under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>.</li>
+    <li><strong>Photos of places.</strong> When a memory has no photo on your iPhone, or for a suggested place, the app looks for a free-licensed photo of that place on Wikipedia and Wikimedia Commons. Only the place's coordinates, rounded to about 100 meters, are sent to Wikimedia, with no name, account or identifier (like any website, Wikimedia also sees your IP address); the matching is done on your iPhone and the photo is kept there. Wikimedia handles these requests under <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">its own privacy policy</a>. Photographers are credited on the photo.</li>
     <li><strong>Reminders</strong> (anniversaries, "one year ago today") are local notifications scheduled on your iPhone.</li>
   </ul>
 
@@ -56,6 +57,7 @@ import Layout from '../layouts/Layout.astro';
     <li><strong>Apple</strong>, for Sign in with Apple, App Store payments, maps and place search.</li>
   </ul>
   <p>Each provider processes data on our behalf and under its own security and privacy commitments.</p>
+  <p>The app also reads public photos from the Wikimedia Foundation (Wikipedia, Wikimedia Commons), as described above. Wikimedia is not a provider of ours and receives nothing from us but rounded place coordinates and the usual details of a web request.</p>
 
   <h2>Who can see your data</h2>
   <p>Your pins, your first name and your couple's start date are visible only to you and your partner. Access is enforced on our database for every request. We access data only when needed to operate the service or when you ask us for help.</p>
