@@ -150,8 +150,12 @@ p { margin: 0; }
    parent's (the wide figure box made the bezel 9.7% of the phone instead of 3.4%). `flow-root`
    keeps the picture's top and bottom margins inside the frame. */
 .phone { display: flow-root; border-radius: 13.5% / 6.2%; background: var(--bezel); box-shadow: 0 30px 60px -24px rgba(10, 12, 16, .45), inset 0 0 0 1px rgba(255, 255, 255, .06); }
-.phone picture { display: block; margin: 3.4%; }
+.phone picture { display: block; position: relative; margin: 3.4%; }
 .phone img { display: block; border-radius: 11.5% / 5.3%; width: 100%; }
+/* The Dynamic Island, which screenshots leave out: an iPhone 17 Pro's, measured on a simulator
+   capture (126 × 37 pt, 14 pt from the top of a 402 pt wide screen). A percentage margin counts
+   from the screen's width, so the island keeps its place at every size. */
+.phone picture::after { content: ""; position: absolute; top: 0; left: 50%; width: 31.3%; aspect-ratio: 126 / 37; margin-top: 3.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
 
 /* Hero: the couple's map as a printed plate, pins dropping in the order the dates happened. */
 .hero { display: grid; gap: 40px; padding-top: 28px; padding-bottom: 72px; }
