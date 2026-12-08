@@ -12,6 +12,14 @@ import usLight from '../assets/screens/us-light.png';
 import usDark from '../assets/screens/us-dark.png';
 import journalLight from '../assets/screens/journal-light.png';
 import journalDark from '../assets/screens/journal-dark.png';
+import ideasLight from '../assets/screens/ideas-light.png';
+import ideasDark from '../assets/screens/ideas-dark.png';
+import recapMapLight from '../assets/screens/recap1-light.png';
+import recapMapDark from '../assets/screens/recap1-dark.png';
+import recapFavLight from '../assets/screens/recap2-light.png';
+import recapFavDark from '../assets/screens/recap2-dark.png';
+import recapWishLight from '../assets/screens/recap3-light.png';
+import recapWishDark from '../assets/screens/recap3-dark.png';
 import heroLight from '../assets/landing/hero-light.jpg';
 import heroDark from '../assets/landing/hero-dark.jpg';
 import bandLight from '../assets/landing/band-light.jpg';
@@ -37,6 +45,10 @@ const faqs = [
   {
     q: 'Where are my photos stored?',
     a: `Photos you add to a pin stay on your iPhone. They are never uploaded, which also means your partner doesn't see them for now. The one exception is your profile photo: a small copy is stored on our servers so your partner can see it.`,
+  },
+  {
+    q: 'What happens if we break up?',
+    a: `Your shared map becomes a past map that only the two of you can see, read-only, with the photos on each of your iPhones. You each start a new map, and a new partner never sees the old one. If you get back together, it comes back.`,
   },
   {
     q: 'How do I cancel?',
@@ -83,7 +95,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       <ol class="steps">
         <li><span class="n" aria-hidden="true">01</span><h3>Pair with a code</h3><p>One of you shares a 6-letter code, the other types it in. Same map, both phones. Or start alone and invite your partner later.</p></li>
         <li><span class="n" aria-hidden="true">02</span><h3>Pin your dates</h3><p>Drop a heart where it happened: a title, the date, a rating, a few notes and photos.</p></li>
-        <li><span class="n" aria-hidden="true">03</span><h3>Relive the memories</h3><p>Flip through your journal and get a gentle nudge on anniversaries and “one year ago today”.</p></li>
+        <li><span class="n" aria-hidden="true">03</span><h3>Relive the memories</h3><p>Flip through your journal, open your month's recap on the 1st, and get a gentle nudge before anniversaries.</p></li>
       </ol>
     </section>
 
@@ -92,7 +104,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       <div class="sec-head reveal"><span class="label red">Inside the app</span><h2 id="features-title">Everything you share, in one place.</h2></div>
       <div class="figs">
         <div class="fig reveal">
-          <div class="shot"><Shot light={mapLight} dark={mapDark} alt="The Lovepins map of New York with heart pins for memories, round stamps for the wishlist, and the couple's days-together counter." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
+          <div class="shot"><Shot light={mapLight} dark={mapDark} alt="The Lovepins map of Manhattan with heart pins for memories, a round stamp for the wishlist, small labels counting pins that sit close together, and the couple's 724 days together." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
             <div class="cap"><span class="label">Fig. 1</span><span class="label soft">The map</span></div>
             <h3>One map, two phones.</h3>
@@ -104,7 +116,7 @@ const two = (n: number) => String(n).padStart(2, '0');
           </div>
         </div>
         <div class="fig flip reveal">
-          <div class="shot"><Shot light={journalLight} dark={journalDark} alt="The journal: their latest memory as a cover with its note, then every memory with its photo, number, date and rating." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
+          <div class="shot"><Shot light={journalLight} dark={journalDark} alt="The journal: their November recap, then their latest memory, a walk in Prospect Park, as a cover with a photo of the lake and their note, then older memories with photos of Via Carota and the Village Vanguard." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
             <div class="cap"><span class="label">Fig. 2</span><span class="label soft">The journal</span></div>
             <h3>A journal of your dates.</h3>
@@ -112,21 +124,43 @@ const two = (n: number) => String(n).padStart(2, '0');
           </div>
         </div>
         <div class="fig reveal">
-          <div class="shot"><Shot light={usLight} dark={usDark} alt="The Us tab: Alex and Sam's days together since December 14, 2024, printed big, and their next milestones on a scale bar." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
+          <div class="shot"><Shot light={usLight} dark={usDark} alt="The Us tab: Alex and Sam's 724 days together since December 14, 2024, then their route: day one at Joe's Pizza, year one and year two with small photos of their dates, today, and their second anniversary in 6 days." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
           <div>
-            <div class="cap"><span class="label">Fig. 3</span><span class="label soft">Us</span></div>
-            <h3>Never miss an anniversary.</h3>
-            <p>Your anniversary, 100 days, 1,000 days, one year ago today. We'll remind you a week before the big ones.</p>
+            <div class="cap"><span class="label">Fig. 3</span><span class="label soft">Our route</span></div>
+            <h3>Your story, as a route.</h3>
+            <p>Day one, each year with its dates, today, then what's next: your anniversary, 1,000 days, a year since a date you loved. We'll remind you a week before the big ones.</p>
+          </div>
+        </div>
+        <div class="fig flip reveal">
+          <div class="shot"><Shot light={ideasLight} dark={ideasDark} alt="The Ideas tab: the idea of the day, Arcade battle, then places near you with a budget filter, like Union Square Greenmarket, because they loved their High Line stroll, and La Dong, because they loved Dinner at Via Carota." sizes="(min-width: 900px) 262px, 236px" widths={[236, 262, 524]} /></div>
+          <div>
+            <div class="cap"><span class="label">Fig. 4</span><span class="label soft">Ideas</span></div>
+            <h3>Ideas, with a reason.</h3>
+            <p>Real places near you, filtered by budget, each with a one-line reason: you loved a date like it, it's on your wishlist, it's in season, it's new for you, or it's around the corner. Out of ideas? “Surprise me” picks one.</p>
           </div>
         </div>
       </div>
       <div class="minis">
         <article class="reveal"><h3>Wishlist <span class="soft" aria-hidden="true">→</span> <span class="inline-stamp">We did it!</span></h3><p>Save the places you want to try. When you go, tap “We did it!” and it becomes a memory.</p></article>
-        <article class="reveal"><h3>“Surprise me”</h3><p>Out of ideas? One tap picks a real spot near you, filtered by budget, plus an idea of the day and places nearby. It won't keep suggesting the same thing.</p></article>
+        <article class="reveal"><h3>Every place, pictured</h3><p>No photo of your own? A pin shows the place: its real photo when there is one, a photo of a similar spot when not. Your own photos stay on your iPhone.</p></article>
       </div>
     </section>
 
-    <!-- 4. Made for two -->
+    <!-- 4. The monthly recap: three story pages side by side. -->
+    <section class="recap wrap" aria-labelledby="recap-title">
+      <div class="sec-head reveal">
+        <span class="label red">Fig. 5 · On the 1st of every month</span>
+        <h2 id="recap-title">Your month, as a story.</h2>
+        <p class="lede">Where you went, your favorite date, the wishlist places you finally tried, and where to go next. Share it as an image: place names stay hidden unless you show them.</p>
+      </div>
+      <ol class="pages reveal" tabindex="0" aria-label="Three pages of the November recap">
+        <li><Shot light={recapMapLight} dark={recapMapDark} alt="Recap page one: 4 dates in November on a map of New York, numbered from Brooklyn Botanic Garden to Walk in Prospect Park." sizes="(min-width: 900px) 240px, 200px" widths={[200, 240, 480]} /><p><span class="n" aria-hidden="true">01</span>The month on the map</p></li>
+        <li><Shot light={recapFavLight} dark={recapFavDark} alt="Recap page two: their favorite date, Dinner at Via Carota on November 21, five hearts, one of 2 five-heart dates this month." sizes="(min-width: 900px) 240px, 200px" widths={[200, 240, 480]} /><p><span class="n" aria-hidden="true">02</span>Your favorite date</p></li>
+        <li><Shot light={recapWishLight} dark={recapWishDark} alt="Recap page three: crossed off our wishlist, a We did it! postmark for Jazz at the Village Vanguard, on their wishlist for 5 weeks." sizes="(min-width: 900px) 240px, 200px" widths={[200, 240, 480]} /><p><span class="n" aria-hidden="true">03</span>Crossed off your wishlist</p></li>
+      </ol>
+    </section>
+
+    <!-- 5. Made for two -->
     <section class="two wrap reveal" aria-labelledby="two-title">
       <div class="sec-head"><h2 id="two-title">Made for two. <em>Only two.</em></h2></div>
       <ul class="two-list">
@@ -136,7 +170,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       </ul>
     </section>
 
-    <!-- 5. Pricing -->
+    <!-- 6. Pricing -->
     <section id="pricing" class="pricing wrap reveal" aria-labelledby="pricing-title">
       <div class="sec-head">
         <span class="label red">Pricing</span>
@@ -159,7 +193,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       <p class="fine">One subscription covers both partners. Payment is handled by Apple; manage or cancel it anytime in your iPhone Settings.{p.provisional && !config.launched && ' Planned launch prices: the App Store always shows the final price before you pay.'}</p>
     </section>
 
-    <!-- 6. FAQ -->
+    <!-- 7. FAQ -->
     <section id="faq" class="faq wrap reveal" aria-labelledby="faq-title">
       <div class="faq-grid">
         <div class="sec-head"><span class="label red">FAQ</span><h2 id="faq-title">Questions.</h2></div>

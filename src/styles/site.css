@@ -270,6 +270,18 @@ section[id], #join { scroll-margin-top: 88px; }
 }
 @media (min-width: 900px) { .minis { grid-template-columns: 1fr 1fr; gap: 40px; } }
 
+/* Monthly recap: three story pages side by side; on phones, a row that scrolls sideways. */
+.recap .pages { list-style: none; margin: 0 -20px; padding: 36px 20px 8px; display: grid; grid-auto-flow: column; grid-auto-columns: 200px; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.recap .pages::-webkit-scrollbar { display: none; }
+.recap .pages li { scroll-snap-align: center; }
+.recap .pages p { margin-top: 18px; font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+.recap .pages .n { font: 500 13px/1 var(--mono); color: var(--memory-strong); }
+@media (min-width: 720px) { .recap .pages { margin: 0 -40px; padding-left: 40px; padding-right: 40px; } }
+@media (min-width: 900px) {
+  .recap .pages { margin: 0; padding: 84px 48px 44px; grid-auto-flow: row; grid-template-columns: repeat(3, 240px); justify-content: space-evenly; overflow: visible; border-radius: 22px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--hair); }
+  .recap .pages li:nth-child(2) { transform: translateY(-36px); }
+}
+
 .two h2 em { font-style: italic; color: var(--memory-strong); }
 .two-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
 .two-list li { border-top: 1.5px solid var(--ink); padding-top: 18px; }
@@ -350,6 +362,12 @@ section[id], #join { scroll-margin-top: 88px; }
   .motion .fig.in .phone, .motion .fig.in .legend .pin, .motion .fig.in .legend .stamp { animation-play-state: running; }
   @keyframes phone-in { from { opacity: 0; transform: translateY(90px) rotate(-5deg) scale(.94); } }
   @keyframes phone-in-r { from { opacity: 0; transform: translateY(90px) rotate(5deg) scale(.94); } }
+  /* Recap pages: the three phones rise one after the other. */
+  .motion .recap .pages.reveal { animation: none; }
+  .motion .recap .pages .phone { animation: phone-in .9s var(--ease-out) both paused; }
+  .motion .recap .pages li:nth-child(2) .phone { animation-delay: .15s; }
+  .motion .recap .pages li:nth-child(3) .phone { animation-name: phone-in-r; animation-delay: .3s; }
+  .motion .recap .pages.in .phone { animation-play-state: running; }
   @keyframes legend-drop { 0% { opacity: 0; transform: translateY(-30px); } 70% { opacity: 1; transform: translateY(2px) scaleY(.9); } }
   @keyframes legend-stamp { 0% { opacity: 0; transform: scale(2) rotate(-25deg); } 70% { opacity: 1; transform: scale(.95) rotate(2deg); } }
 
