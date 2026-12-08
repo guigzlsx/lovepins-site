@@ -62,7 +62,7 @@ const { id } = Astro.props;
         const body = await res.json().catch(() => ({}));
         if (body.message === 'invalid_email') fail("That email doesn't look right. Mind checking it?");
         else if (body.message === 'rate_limited') fail('Too many tries for now. Please try again in an hour.');
-        else fail(`Something went wrong on our side. Please try again, or email us at hello@lovepins.app.`);
+        else fail(`Something went wrong on our side. Please try again, or email us at lovepins.app@gmail.com.`);
       } catch {
         fail('No connection, it seems. Please try again in a moment.');
       } finally {

@@ -22,9 +22,9 @@ export const config = {
   supabasePublishableKey: 'sb_publishable_3nLofy6oCVQyqpEg8QZ0ig_lP5_oT7s',
 
   /** Public address of the site: canonical links, share previews (og:image), sitemap, robots.
-   *  lovepins.app isn't live yet, and links to it broke every share preview: switch back once it is. */
+   *  No custom domain: lovepins.app was dropped on 2026-12-08, the site stays on pages.dev. */
   siteUrl: 'https://lovepins-site.pages.dev',
-  contactEmail: 'hello@lovepins.app',
+  contactEmail: 'lovepins.app@gmail.com',
   appleEulaUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
 };
 
