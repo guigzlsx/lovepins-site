@@ -178,8 +178,8 @@ const two = (n: number) => String(n).padStart(2, '0');
         <p class="lede">No surprise charges. Try everything free for {p.trialDays} days, get a reminder the day before your trial ends, and cancel in two taps.</p>
       </div>
       <div class="plans">
-        <div class="plan"><h3>Yearly <span class="inline-stamp">{p.trialDays} days free</span></h3><p class="price">{p.yearly}<small> / year</small></p><p>About {p.yearlyPerWeek} a week, after a {p.trialDays}-day free trial.</p></div>
-        <div class="plan"><h3>Weekly</h3><p class="price">{p.weekly}<small> / week</small></p><p>No trial. Cancel anytime.</p></div>
+        <div class="plan"><h3>Yearly <span class="inline-stamp">{p.trialDays} days free</span></h3><p class="price">{p.yearly}<small> / year</small></p><p>About {p.yearlyPerMonth} a month, after a {p.trialDays}-day free trial.</p></div>
+        <div class="plan"><h3>Monthly</h3><p class="price">{p.monthly}<small> / month</small></p><p>No trial. Cancel anytime.</p></div>
       </div>
       <div class="trial">
         <div class="marks" aria-hidden="true"><span>Today</span><span class="mk-remind">Day {p.trialDays - 1}</span><span class="mk-end">Day {p.trialDays}</span></div>

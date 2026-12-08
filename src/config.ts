@@ -8,9 +8,9 @@ export const config = {
 
   /** Provisional prices: keep in sync with App Store Connect before launch. */
   prices: {
-    weekly: '$4.99',
+    monthly: '$6.99',
     yearly: '$39.99',
-    yearlyPerWeek: '$0.77',
+    yearlyPerMonth: '$3.33',
     trialDays: 7,
     /** Shown before launch only: prices are not final until the App Store shows them. */
     provisional: true,
