@@ -145,9 +145,13 @@ p { margin: 0; }
 .waitlist.is-done .cta-note { font: italic 400 20px/1.4 var(--serif); color: var(--ink); border-top: 1.5px solid var(--ink); padding-top: 14px; }
 .store-badge img { height: 50px; width: auto; }
 
-/* Phone frame around a real app screenshot. */
-.phone { border-radius: 13.5% / 6.2%; padding: 3.4%; background: var(--bezel); box-shadow: 0 30px 60px -24px rgba(10, 12, 16, .45), inset 0 0 0 1px rgba(255, 255, 255, .06); }
-.phone img { border-radius: 11.5% / 5.3%; width: 100%; }
+/* Phone frame around a real app screenshot. The bezel is the picture's margin, not the phone's
+   padding: a percentage margin counts from the phone's own width, a percentage padding from its
+   parent's (the wide figure box made the bezel 9.7% of the phone instead of 3.4%). `flow-root`
+   keeps the picture's top and bottom margins inside the frame. */
+.phone { display: flow-root; border-radius: 13.5% / 6.2%; background: var(--bezel); box-shadow: 0 30px 60px -24px rgba(10, 12, 16, .45), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.phone picture { display: block; margin: 3.4%; }
+.phone img { display: block; border-radius: 11.5% / 5.3%; width: 100%; }
 
 /* Hero: the couple's map as a printed plate, pins dropping in the order the dates happened. */
 .hero { display: grid; gap: 40px; padding-top: 28px; padding-bottom: 72px; }
